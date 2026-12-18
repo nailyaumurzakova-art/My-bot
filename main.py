@@ -1,26 +1,22 @@
-import os
 import asyncio
 import logging
 
-from dotenv import load_dotenv
-from aiogram.types import Message
-from aiogram import Bot, Dispatcher, F
-from aiogram.filters import Command, CommandStart
+from config import BOT_TOKEN
+from aiogram import Bot, Dispatcher
+from handlers import start, media
 
-load_dotenv()
-
-TOKEN = os.getenv("BOT_TOKEN")
-dp = Dispatcher()
-
-@dp.message(CommandStart())
-async def command_start(message: Message):
-    await message.answer("Assalomu aleykum sizga nima yourdam kerak")
 
 async def main():
-    bot = Bot(token=TOKEN)
+    bot = Bot(token=BOT_TOKEN)
+    dp = Dispatcher()
+    dp.include_routers(
+        start.router,
+        media.router
+    )
     await dp.start_polling(bot)
+
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     asyncio.run(main())
-
+(main())
